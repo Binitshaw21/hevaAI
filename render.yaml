@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: heva-ai-mission-control
+    env: node
+    buildCommand: npm install && npm run build
+    startCommand: node server/src/app.js
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: PORT
+        value: 10000

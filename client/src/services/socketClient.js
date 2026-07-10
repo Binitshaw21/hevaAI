@@ -2,9 +2,21 @@ class MissionControlSocketClient {
   constructor() {
     this.ws = null;
     this.listeners = new Set();
-    this.url = 'ws://localhost:4000';
+    this.url = this.getSocketUrl();
     this.reconnectTimer = null;
     this.commandQueue = [];
+  }
+
+  getSocketUrl() {
+    if (import.meta.env && import.meta.env.VITE_WS_URL) {
+      return import.meta.env.VITE_WS_URL;
+    }
+    const isDevMode = window.location.hostname === 'localhost' && window.location.port === '5173';
+    if (isDevMode) {
+      return 'ws://localhost:4000';
+    }
+    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+    return `${protocol}//${window.location.host}`;
   }
 
   connect() {
@@ -13,6 +25,7 @@ class MissionControlSocketClient {
     }
 
     try {
+      this.url = this.getSocketUrl();
       this.ws = new WebSocket(this.url);
 
       this.ws.onopen = () => {
