@@ -44,7 +44,7 @@ const server = http.createServer(app);
 // Attach Bi-directional WebSocket Server
 const wsServer = new MissionControlSocketServer(server);
 
-server.listen(PORT, () => {
+server.listen(PORT, '0.0.0.0', () => {
   console.log(`[Heva AI Server] Running on port ${PORT}`);
   console.log(`[Heva AI Socket] WebSocket server listening on port ${PORT}`);
 });
